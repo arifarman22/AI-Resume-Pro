@@ -1,0 +1,334 @@
+2025-08-06 02:06:47,491 - __main__ - ERROR - Failed to initialize AI Generator: Client.__init__() got an unexpected keyword argument 'proxies'
+2025-08-06 02:06:47,515 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.0.112:5000
+2025-08-06 02:06:47,515 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-08-06 02:09:04,825 - httpx - INFO - HTTP Request: GET https://api.openai.com/v1/models "HTTP/1.1 200 OK"
+2025-08-06 02:09:05,014 - __main__ - INFO - AI Generator initialized successfully
+2025-08-06 02:09:05,025 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.0.112:5000
+2025-08-06 02:09:05,027 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-08-06 02:09:17,517 - werkzeug - INFO - 127.0.0.1 - - [06/Aug/2025 02:09:17] "GET / HTTP/1.1" 200 -
+2025-08-06 02:09:17,563 - werkzeug - INFO - 127.0.0.1 - - [06/Aug/2025 02:09:17] "[33mGET /static/main.js HTTP/1.1[0m" 404 -
+2025-08-06 02:09:50,521 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-08-06 02:09:50,523 - openai._base_client - INFO - Retrying request to /chat/completions in 0.421276 seconds
+2025-08-06 02:09:52,532 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-08-06 02:09:52,533 - openai._base_client - INFO - Retrying request to /chat/completions in 0.920001 seconds
+2025-08-06 02:09:53,751 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-08-06 02:09:53,753 - __main__ - ERROR - Error generating documents: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+Traceback (most recent call last):
+  File "F:\Resume Maker AI web Application\app.py", line 76, in generate
+    resume = ai_generator.generate_resume(
+        name=form_data['name'],
+    ...<4 lines>...
+        experience_years=form_data['experience_years']
+    )
+  File "F:\Resume Maker AI web Application\ai\generator.py", line 17, in generate_resume
+    response = self.client.chat.completions.create(
+        model="gpt-3.5-turbo",
+        messages=[{"role": "user", "content": prompt}]
+    )
+  File "F:\Resume Maker AI web Application\.venv\Lib\site-packages\openai\_utils\_utils.py", line 287, in wrapper
+    return func(*args, **kwargs)
+  File "F:\Resume Maker AI web Application\.venv\Lib\site-packages\openai\resources\chat\completions\completions.py", line 1135, in create
+    return self._post(
+           ~~~~~~~~~~^
+        "/chat/completions",
+        ^^^^^^^^^^^^^^^^^^^^
+    ...<45 lines>...
+        stream_cls=Stream[ChatCompletionChunk],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "F:\Resume Maker AI web Application\.venv\Lib\site-packages\openai\_base_client.py", line 1259, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Resume Maker AI web Application\.venv\Lib\site-packages\openai\_base_client.py", line 1047, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+2025-08-06 02:09:53,931 - werkzeug - INFO - 127.0.0.1 - - [06/Aug/2025 02:09:53] "POST /generate HTTP/1.1" 200 -
+2025-08-06 02:09:53,976 - werkzeug - INFO - 127.0.0.1 - - [06/Aug/2025 02:09:53] "[33mGET /static/styles.css HTTP/1.1[0m" 404 -
+2025-08-06 02:15:59,313 - httpx - INFO - HTTP Request: GET https://api.openai.com/v1/models "HTTP/1.1 200 OK"
+2025-08-06 02:15:59,624 - __main__ - INFO - AI Generator initialized successfully
+2025-08-06 02:15:59,690 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.0.112:5000
+2025-08-06 02:15:59,691 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-08-06 02:16:12,088 - werkzeug - INFO - 127.0.0.1 - - [06/Aug/2025 02:16:12] "GET / HTTP/1.1" 200 -
+2025-08-06 02:16:12,136 - werkzeug - INFO - 127.0.0.1 - - [06/Aug/2025 02:16:12] "[33mGET /static/main.js HTTP/1.1[0m" 404 -
+2025-08-06 02:16:56,348 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-08-06 02:16:56,349 - openai._base_client - INFO - Retrying request to /chat/completions in 0.394033 seconds
+2025-08-06 02:16:57,838 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-08-06 02:16:57,839 - openai._base_client - INFO - Retrying request to /chat/completions in 0.862897 seconds
+2025-08-06 02:16:59,951 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-08-06 02:16:59,954 - __main__ - ERROR - Error generating documents: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+Traceback (most recent call last):
+  File "F:\Resume Maker AI web Application\app.py", line 76, in generate
+    resume = ai_generator.generate_resume(
+        name=form_data['name'],
+    ...<4 lines>...
+        experience_years=form_data['experience_years']
+    )
+  File "F:\Resume Maker AI web Application\ai\generator.py", line 17, in generate_resume
+    response = self.client.chat.completions.create(
+        model="gpt-3.5-turbo",
+        messages=[{"role": "user", "content": prompt}]
+    )
+  File "F:\Resume Maker AI web Application\.venv\Lib\site-packages\openai\_utils\_utils.py", line 287, in wrapper
+    return func(*args, **kwargs)
+  File "F:\Resume Maker AI web Application\.venv\Lib\site-packages\openai\resources\chat\completions\completions.py", line 1135, in create
+    return self._post(
+           ~~~~~~~~~~^
+        "/chat/completions",
+        ^^^^^^^^^^^^^^^^^^^^
+    ...<45 lines>...
+        stream_cls=Stream[ChatCompletionChunk],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "F:\Resume Maker AI web Application\.venv\Lib\site-packages\openai\_base_client.py", line 1259, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Resume Maker AI web Application\.venv\Lib\site-packages\openai\_base_client.py", line 1047, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+2025-08-06 02:17:00,001 - werkzeug - INFO - 127.0.0.1 - - [06/Aug/2025 02:17:00] "POST /generate HTTP/1.1" 200 -
+2025-08-06 02:17:00,044 - werkzeug - INFO - 127.0.0.1 - - [06/Aug/2025 02:17:00] "[33mGET /static/styles.css HTTP/1.1[0m" 404 -
+2025-08-06 02:33:15,219 - __main__ - ERROR - AI initialization failed: 'AI_PROVIDER'
+2025-08-06 02:33:15,239 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.0.112:5000
+2025-08-06 02:33:15,239 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-08-06 02:34:28,846 - __main__ - INFO - DeepSeek Generator initialized
+2025-08-06 02:34:28,861 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.0.112:5000
+2025-08-06 02:34:28,861 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-08-06 02:34:37,842 - werkzeug - INFO - 127.0.0.1 - - [06/Aug/2025 02:34:37] "GET / HTTP/1.1" 200 -
+2025-08-06 02:34:37,865 - werkzeug - INFO - 127.0.0.1 - - [06/Aug/2025 02:34:37] "[33mGET /static/main.js HTTP/1.1[0m" 404 -
+2025-08-06 02:35:16,651 - __main__ - ERROR - Error generating documents: DeepSeekGenerator.generate_resume() got an unexpected keyword argument 'experience_years'
+Traceback (most recent call last):
+  File "f:\Resume Maker AI web Application\app.py", line 82, in generate
+    resume = ai_generator.generate_resume(
+        name=form_data['name'],
+    ...<4 lines>...
+        experience_years=form_data['experience_years']
+    )
+TypeError: DeepSeekGenerator.generate_resume() got an unexpected keyword argument 'experience_years'
+2025-08-06 02:35:16,657 - werkzeug - INFO - 127.0.0.1 - - [06/Aug/2025 02:35:16] "POST /generate HTTP/1.1" 200 -
+2025-08-06 02:35:16,692 - werkzeug - INFO - 127.0.0.1 - - [06/Aug/2025 02:35:16] "[33mGET /static/styles.css HTTP/1.1[0m" 404 -
+2025-08-06 02:38:36,772 - __main__ - INFO - DeepSeek Generator initialized
+2025-08-06 02:38:36,792 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.0.112:5000
+2025-08-06 02:38:36,792 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-08-06 02:38:42,839 - werkzeug - INFO - 127.0.0.1 - - [06/Aug/2025 02:38:42] "GET / HTTP/1.1" 200 -
+2025-08-06 02:38:42,864 - werkzeug - INFO - 127.0.0.1 - - [06/Aug/2025 02:38:42] "[33mGET /static/main.js HTTP/1.1[0m" 404 -
+2025-08-06 02:39:35,706 - __main__ - ERROR - Error generating documents: DeepSeekGenerator.generate_resume() got an unexpected keyword argument 'experience_years'
+Traceback (most recent call last):
+  File "f:\Resume Maker AI web Application\app.py", line 82, in generate
+    resume = ai_generator.generate_resume(
+        name=form_data['name'],
+    ...<4 lines>...
+        experience_years=form_data['experience_years']
+    )
+TypeError: DeepSeekGenerator.generate_resume() got an unexpected keyword argument 'experience_years'
+2025-08-06 02:39:35,713 - werkzeug - INFO - 127.0.0.1 - - [06/Aug/2025 02:39:35] "POST /generate HTTP/1.1" 200 -
+2025-08-06 02:39:35,746 - werkzeug - INFO - 127.0.0.1 - - [06/Aug/2025 02:39:35] "[33mGET /static/styles.css HTTP/1.1[0m" 404 -
+2025-08-06 02:40:49,882 - __main__ - INFO - DeepSeek Generator initialized
+2025-08-06 02:40:49,898 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.0.112:5000
+2025-08-06 02:40:49,898 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-08-06 02:40:58,435 - werkzeug - INFO - 192.168.0.112 - - [06/Aug/2025 02:40:58] "GET / HTTP/1.1" 200 -
+2025-08-06 02:40:58,460 - werkzeug - INFO - 192.168.0.112 - - [06/Aug/2025 02:40:58] "[33mGET /static/main.js HTTP/1.1[0m" 404 -
+2025-08-06 02:41:32,496 - __main__ - ERROR - Error generating documents: 402 Client Error: Payment Required for url: https://api.deepseek.com/v1/chat/completions
+Traceback (most recent call last):
+  File "f:\Resume Maker AI web Application\app.py", line 82, in generate
+            resume = ai_generator.generate_resume(
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+            name=form_data['name'],
+            ^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        # Remove experience_years if not supported
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "f:\Resume Maker AI web Application\ai\deepseek_generator.py", line 39, in generate_resume
+    return self._make_request(prompt)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "f:\Resume Maker AI web Application\ai\deepseek_generator.py", line 27, in _make_request
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "F:\Resume Maker AI web Application\.venv\Lib\site-packages\requests\models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 402 Client Error: Payment Required for url: https://api.deepseek.com/v1/chat/completions
+2025-08-06 02:41:32,505 - werkzeug - INFO - 192.168.0.112 - - [06/Aug/2025 02:41:32] "POST /generate HTTP/1.1" 200 -
+2025-08-06 02:41:32,540 - werkzeug - INFO - 192.168.0.112 - - [06/Aug/2025 02:41:32] "[33mGET /static/styles.css HTTP/1.1[0m" 404 -
+2025-08-06 02:53:09,093 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.0.112:5000
+2025-08-06 02:53:09,101 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-08-06 02:53:24,647 - werkzeug - INFO - 192.168.0.112 - - [06/Aug/2025 02:53:24] "GET / HTTP/1.1" 200 -
+2025-08-06 02:53:24,713 - werkzeug - INFO - 192.168.0.112 - - [06/Aug/2025 02:53:24] "[33mGET /static/main.js HTTP/1.1[0m" 404 -
+2025-08-06 02:54:13,173 - __main__ - ERROR - Error generating documents: 'dict' object has no attribute 'generate_resume'
+Traceback (most recent call last):
+  File "F:\Resume Maker AI web Application\app.py", line 83, in generate
+    resume = generators.generate_resume(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'dict' object has no attribute 'generate_resume'
+2025-08-06 02:54:13,491 - werkzeug - INFO - 192.168.0.112 - - [06/Aug/2025 02:54:13] "POST /generate HTTP/1.1" 200 -
+2025-08-06 02:54:13,527 - werkzeug - INFO - 192.168.0.112 - - [06/Aug/2025 02:54:13] "[33mGET /static/styles.css HTTP/1.1[0m" 404 -
+2025-08-06 02:58:09,350 - __main__ - INFO - Initialized DeepSeek generator
+2025-08-06 02:58:09,350 - __main__ - INFO - Initialized Gemini generator
+2025-08-06 02:58:09,366 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.0.112:5000
+2025-08-06 02:58:09,366 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-08-06 02:58:27,798 - werkzeug - INFO - 127.0.0.1 - - [06/Aug/2025 02:58:27] "GET / HTTP/1.1" 200 -
+2025-08-06 02:58:27,826 - werkzeug - INFO - 127.0.0.1 - - [06/Aug/2025 02:58:27] "[33mGET /static/main.js HTTP/1.1[0m" 404 -
+2025-08-06 02:59:07,498 - __main__ - WARNING - deepseek failed: DeepSeekGenerator.generate_resume() got an unexpected keyword argument 'company'
+2025-08-06 02:59:09,367 - __main__ - WARNING - gemini failed: Gemini API error: 404 models/gemini-pro is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+2025-08-06 02:59:09,368 - __main__ - ERROR - Generation failed: Gemini API error: 404 models/gemini-pro is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+Traceback (most recent call last):
+  File "f:\Resume Maker AI web Application\ai\gemini_generator.py", line 11, in generate_content
+    response = self.model.generate_content(prompt)
+  File "F:\Resume Maker AI web Application\.venv\Lib\site-packages\google\generativeai\generative_models.py", line 331, in generate_content
+    response = self._client.generate_content(
+        request,
+        **request_options,
+    )
+  File "F:\Resume Maker AI web Application\.venv\Lib\site-packages\google\ai\generativelanguage_v1beta\services\generative_service\client.py", line 835, in generate_content
+    response = rpc(
+        request,
+    ...<2 lines>...
+        metadata=metadata,
+    )
+  File "F:\Resume Maker AI web Application\.venv\Lib\site-packages\google\api_core\gapic_v1\method.py", line 131, in __call__
+    return wrapped_func(*args, **kwargs)
+  File "F:\Resume Maker AI web Application\.venv\Lib\site-packages\google\api_core\retry\retry_unary.py", line 294, in retry_wrapped_func
+    return retry_target(
+        target,
+    ...<3 lines>...
+        on_error=on_error,
+    )
+  File "F:\Resume Maker AI web Application\.venv\Lib\site-packages\google\api_core\retry\retry_unary.py", line 156, in retry_target
+    next_sleep = _retry_error_helper(
+        exc,
+    ...<6 lines>...
+        timeout,
+    )
+  File "F:\Resume Maker AI web Application\.venv\Lib\site-packages\google\api_core\retry\retry_base.py", line 214, in _retry_error_helper
+    raise final_exc from source_exc
+  File "F:\Resume Maker AI web Application\.venv\Lib\site-packages\google\api_core\retry\retry_unary.py", line 147, in retry_target
+    result = target()
+  File "F:\Resume Maker AI web Application\.venv\Lib\site-packages\google\api_core\timeout.py", line 130, in func_with_timeout
+    return func(*args, **kwargs)
+  File "F:\Resume Maker AI web Application\.venv\Lib\site-packages\google\api_core\grpc_helpers.py", line 78, in error_remapped_callable
+    raise exceptions.from_grpc_error(exc) from exc
+google.api_core.exceptions.NotFound: 404 models/gemini-pro is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "f:\Resume Maker AI web Application\app.py", line 105, in generate
+    raise last_error if last_error else Exception("All providers failed")
+  File "f:\Resume Maker AI web Application\app.py", line 90, in generate
+    resume = generator.generate_resume(**form_data)
+  File "f:\Resume Maker AI web Application\ai\gemini_generator.py", line 24, in generate_resume
+    return self.generate_content(prompt)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "f:\Resume Maker AI web Application\ai\gemini_generator.py", line 14, in generate_content
+    raise Exception(f"Gemini API error: {str(e)}")
+Exception: Gemini API error: 404 models/gemini-pro is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+2025-08-06 02:59:09,400 - werkzeug - INFO - 127.0.0.1 - - [06/Aug/2025 02:59:09] "POST /generate HTTP/1.1" 200 -
+2025-08-06 02:59:09,434 - werkzeug - INFO - 127.0.0.1 - - [06/Aug/2025 02:59:09] "[33mGET /static/styles.css HTTP/1.1[0m" 404 -
+2025-08-06 03:02:12,066 - __main__ - INFO - Initialized DeepSeek generator
+2025-08-06 03:02:12,066 - __main__ - INFO - Initialized Gemini generator
+2025-08-06 03:02:12,088 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.0.112:5000
+2025-08-06 03:02:12,088 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-08-06 03:02:26,409 - werkzeug - INFO - 192.168.0.112 - - [06/Aug/2025 03:02:26] "GET / HTTP/1.1" 200 -
+2025-08-06 03:02:26,435 - werkzeug - INFO - 192.168.0.112 - - [06/Aug/2025 03:02:26] "[33mGET /static/main.js HTTP/1.1[0m" 404 -
+2025-08-06 03:03:11,522 - __main__ - WARNING - deepseek failed: DeepSeekGenerator.generate_resume() got an unexpected keyword argument 'company'
+2025-08-06 03:03:13,095 - __main__ - WARNING - gemini failed: Gemini API error: 404 models/gemini-1.0-pro is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+2025-08-06 03:03:13,096 - __main__ - ERROR - Generation failed: Gemini API error: 404 models/gemini-1.0-pro is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+Traceback (most recent call last):
+  File "F:\Resume Maker AI web Application\ai\gemini_generator.py", line 12, in generate_content
+    response = self.model.generate_content(prompt)
+  File "F:\Resume Maker AI web Application\.venv\Lib\site-packages\google\generativeai\generative_models.py", line 331, in generate_content
+    response = self._client.generate_content(
+        request,
+        **request_options,
+    )
+  File "F:\Resume Maker AI web Application\.venv\Lib\site-packages\google\ai\generativelanguage_v1beta\services\generative_service\client.py", line 835, in generate_content
+    response = rpc(
+        request,
+    ...<2 lines>...
+        metadata=metadata,
+    )
+  File "F:\Resume Maker AI web Application\.venv\Lib\site-packages\google\api_core\gapic_v1\method.py", line 131, in __call__
+    return wrapped_func(*args, **kwargs)
+  File "F:\Resume Maker AI web Application\.venv\Lib\site-packages\google\api_core\retry\retry_unary.py", line 294, in retry_wrapped_func
+    return retry_target(
+        target,
+    ...<3 lines>...
+        on_error=on_error,
+    )
+  File "F:\Resume Maker AI web Application\.venv\Lib\site-packages\google\api_core\retry\retry_unary.py", line 156, in retry_target
+    next_sleep = _retry_error_helper(
+        exc,
+    ...<6 lines>...
+        timeout,
+    )
+  File "F:\Resume Maker AI web Application\.venv\Lib\site-packages\google\api_core\retry\retry_base.py", line 214, in _retry_error_helper
+    raise final_exc from source_exc
+  File "F:\Resume Maker AI web Application\.venv\Lib\site-packages\google\api_core\retry\retry_unary.py", line 147, in retry_target
+    result = target()
+  File "F:\Resume Maker AI web Application\.venv\Lib\site-packages\google\api_core\timeout.py", line 130, in func_with_timeout
+    return func(*args, **kwargs)
+  File "F:\Resume Maker AI web Application\.venv\Lib\site-packages\google\api_core\grpc_helpers.py", line 78, in error_remapped_callable
+    raise exceptions.from_grpc_error(exc) from exc
+google.api_core.exceptions.NotFound: 404 models/gemini-1.0-pro is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "F:\Resume Maker AI web Application\app.py", line 105, in generate
+    raise last_error if last_error else Exception("All providers failed")
+  File "F:\Resume Maker AI web Application\app.py", line 90, in generate
+    resume = generator.generate_resume(**form_data)
+  File "F:\Resume Maker AI web Application\ai\gemini_generator.py", line 25, in generate_resume
+    return self.generate_content(prompt)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "F:\Resume Maker AI web Application\ai\gemini_generator.py", line 15, in generate_content
+    raise Exception(f"Gemini API error: {str(e)}")
+Exception: Gemini API error: 404 models/gemini-1.0-pro is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+2025-08-06 03:03:13,107 - werkzeug - INFO - 192.168.0.112 - - [06/Aug/2025 03:03:13] "POST /generate HTTP/1.1" 200 -
+2025-08-06 03:03:13,142 - werkzeug - INFO - 192.168.0.112 - - [06/Aug/2025 03:03:13] "[33mGET /static/styles.css HTTP/1.1[0m" 404 -
+2025-08-07 15:27:18,505 - __main__ - INFO - Initialized DeepSeek generator
+2025-08-07 15:27:18,512 - __main__ - INFO - Initialized Gemini generator
+2025-08-07 15:27:18,623 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://127.0.0.1:5000
+2025-08-07 15:27:18,627 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-08-07 15:27:43,011 - werkzeug - INFO - 127.0.0.1 - - [07/Aug/2025 15:27:43] "GET / HTTP/1.1" 200 -
+2025-08-07 15:27:44,139 - werkzeug - INFO - 127.0.0.1 - - [07/Aug/2025 15:27:44] "[33mGET /css/styles.css HTTP/1.1[0m" 404 -
+2025-08-07 15:27:44,161 - werkzeug - INFO - 127.0.0.1 - - [07/Aug/2025 15:27:44] "[33mGET /js/main.js HTTP/1.1[0m" 404 -
+2025-08-07 15:27:44,709 - werkzeug - INFO - 127.0.0.1 - - [07/Aug/2025 15:27:44] "[33mGET /images/favicon.ico HTTP/1.1[0m" 404 -
+2025-08-07 15:28:23,883 - __main__ - WARNING - deepseek failed: DeepSeekGenerator.generate_resume() got an unexpected keyword argument 'company'
+2025-08-07 15:28:57,612 - werkzeug - INFO - 127.0.0.1 - - [07/Aug/2025 15:28:57] "[33mGET /templates.html HTTP/1.1[0m" 404 -
+2025-08-07 15:28:57,653 - werkzeug - INFO - 127.0.0.1 - - [07/Aug/2025 15:28:57] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -

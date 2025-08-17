@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Pro | Professional Resume Builder</title>
+    <meta name="description" content="Create professional resumes and cover letters in minutes with our AI-powered resume builder.">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" href="images/favicon.ico" type="image/x-icon">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <i class="fas fa-file-alt me-2"></i>
+                AI Resume Pro
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html"><i class="fas fa-home me-1"></i> Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="templates.html"><i class="fas fa-file-image me-1"></i> Templates</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="help.html"><i class="fas fa-question-circle me-1"></i> Help</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html"><i class="fas fa-envelope me-1"></i> Contact</a>
+                    </li>
+                    <li class="nav-item ms-lg-2">
+                        <a class="btn btn-outline-light mt-1 mt-lg-0" href="login.html"><i class="fas fa-sign-in-alt me-1"></i> Login</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-section bg-gradient-primary text-white py-5">
+        <div class="container text-center py-5">
+            <div class="hero-icon mb-4">
+                <i class="fas fa-robot"></i>
+            </div>
+            <h1 class="display-4 fw-bold mb-3">AI-Powered Resume Builder</h1>
+            <p class="lead mb-4">Create professional resumes and cover letters that get you hired</p>
+            <div class="d-flex justify-content-center gap-3">
+                <a href="#resume-builder" class="btn btn-light btn-lg px-4">
+                    <i class="fas fa-plus me-2"></i>Create Resume
+                </a>
+                <a href="templates.html" class="btn btn-outline-light btn-lg px-4">
+                    <i class="fas fa-file-image me-2"></i>View Templates
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Features Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">Why Choose AI Resume Pro?</h2>
+                <p class="text-muted">Our platform helps you stand out from the competition</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <div class="feature-icon mb-3">
+                                <i class="fas fa-bolt text-primary"></i>
+                            </div>
+                            <h4 class="fw-bold">Quick Generation</h4>
+                            <p class="text-muted">Create a professional resume in under 10 minutes with our AI-powered builder.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <div class="feature-icon mb-3">
+                                <i class="fas fa-chart-line text-primary"></i>
+                            </div>
+                            <h4 class="fw-bold">ATS Optimized</h4>
+                            <p class="text-muted">Resumes designed to pass through Applicant Tracking Systems with ease.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <div class="feature-icon mb-3">
+                                <i class="fas fa-palette text-primary"></i>
+                            </div>
+                            <h4 class="fw-bold">Professional Designs</h4>
+                            <p class="text-muted">Choose from multiple modern, industry-specific templates.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resume Builder Section -->
+    <section id="resume-builder" class="py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="card shadow-lg">
+                        <div class="card-header bg-white border-bottom-0 pt-4">
+                            <h2 class="h3 text-center mb-0 text-primary">
+                                <i class="fas fa-user-edit me-2"></i>
+                                Resume Builder
+                            </h2>
+                            <p class="text-center text-muted mb-0">Fill in your details to generate a professional resume</p>
+                        </div>
+                        <div class="card-body px-4 py-4">
+                            <form action="/generate" method="POST" id="resume-form">
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">Full Name</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="fas fa-user"></i></span>
+                                            <input type="text" name="name" class="form-control" placeholder="John Doe" required>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">Target Role</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="fas fa-briefcase"></i></span>
+                                            <input type="text" name="role" class="form-control" placeholder="Software Engineer" required>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="col-12">
+                                        <label class="form-label fw-semibold">Professional Summary</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="fas fa-align-left"></i></span>
+                                            <textarea name="summary" class="form-control" rows="2" placeholder="Brief summary of your professional background"></textarea>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="col-12">
+                                        <label class="form-label fw-semibold">Skills (comma separated)</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="fas fa-tools"></i></span>
+                                            <input type="text" name="skills" class="form-control" placeholder="Python, JavaScript, Project Management" required>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="col-12">
+                                        <label class="form-label fw-semibold">Professional Experience</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="fas fa-building"></i></span>
+                                            <textarea name="experience" class="form-control" rows="4" placeholder="Describe your work history, achievements, and responsibilities"></textarea>
+                                        </div>
+                                        <div class="form-text">Include company names, job titles, dates, and key accomplishments</div>
+                                    </div>
+                                    
+                                    <div class="col-12">
+                                        <label class="form-label fw-semibold">Education</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="fas fa-graduation-cap"></i></span>
+                                            <textarea name="education" class="form-control" rows="3" placeholder="Your educational background including degrees, institutions, and dates"></textarea>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">Target Company (optional)</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="fas fa-landmark"></i></span>
+                                            <input type="text" name="company" class="form-control" placeholder="Google, Amazon, etc.">
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">Years of Experience</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="fas fa-clock"></i></span>
+                                            <select class="form-select" name="experience_years">
+                                                <option value="0-2">0-2 years</option>
+                                                <option value="3-5" selected>3-5 years</option>
+                                                <option value="6-10">6-10 years</option>
+                                                <option value="10+">10+ years</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="col-12">
+                                        <label class="form-label fw-semibold">Why do you want this job?</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="fas fa-quote-left"></i></span>
+                                            <textarea name="motivation" class="form-control" rows="3" placeholder="Explain why you're a good fit for this position"></textarea>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="col-12 mt-4">
+                                        <div class="d-grid">
+                                            <button type="submit" class="btn btn-primary btn-lg">
+                                                <i class="fas fa-magic me-2"></i>
+                                                Generate Resume & Cover Letter
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4 text-center text-muted">
+                        <p class="small">
+                            <i class="fas fa-lock me-1"></i>
+                            Your data is processed securely and never stored permanently
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">Success Stories</h2>
+                <p class="text-muted">Hear from professionals who got hired using our resumes</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body p-4">
+                            <div class="d-flex mb-3">
+                                <img src="https://randomuser.me/api/portraits/women/32.jpg" class="rounded-circle me-3" width="60" height="60" alt="Sarah J.">
+                                <div>
+                                    <h5 class="mb-0">Sarah J.</h5>
+                                    <p class="text-muted mb-0">Product Manager</p>
+                                    <div class="text-warning">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="mb-0">"The AI Resume Pro helped me craft a perfect resume that landed me interviews at three FAANG companies. I accepted an offer at Google with a 40% salary increase!"</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body p-4">
+                            <div class="d-flex mb-3">
+                                <img src="https://randomuser.me/api/portraits/men/45.jpg" class="rounded-circle me-3" width="60" height="60" alt="Michael T.">
+                                <div>
+                                    <h5 class="mb-0">Michael T.</h5>
+                                    <p class="text-muted mb-0">Software Engineer</p>
+                                    <div class="text-warning">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="mb-0">"As a recent graduate, I struggled to get callbacks. After using AI Resume Pro, I received 5 interview invitations in two weeks and landed my dream job at Microsoft."</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body p-4">
+                            <div class="d-flex mb-3">
+                                <img src="https://randomuser.me/api/portraits/women/68.jpg" class="rounded-circle me-3" width="60" height="60" alt="Priya K.">
+                                <div>
+                                    <h5 class="mb-0">Priya K.</h5>
+                                    <p class="text-muted mb-0">Marketing Director</p>
+                                    <div class="text-warning">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star-half-alt"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="mb-0">"The cover letter generator is amazing! It helped me tailor my application for each position, and I saw my response rate triple compared to my old generic letters."</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white pt-5 pb-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h5 class="fw-bold mb-3">
+                        <i class="fas fa-file-alt me-2"></i>
+                        AI Resume Pro
+                    </h5>
+                    <p class="small text-muted">
+                        Professional resume builder powered by AI technology to help you land your dream job.
+                    </p>
+                    <div class="d-flex gap-3 mt-3">
+                        <a href="#" class="text-white"><i class="fab fa-twitter fa-lg"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-linkedin fa-lg"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-facebook fa-lg"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-github fa-lg"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5 class="fw-bold mb-3">Resources</h5>
+                    <ul class="list-unstyled small">
+                        <li class="mb-2"><a href="templates.html" class="text-decoration-none text-muted">Templates</a></li>
+                        <li class="mb-2"><a href="examples.html" class="text-decoration-none text-muted">Examples</a></li>
+                        <li class="mb-2"><a href="blog.html" class="text-decoration-none text-muted">Blog</a></li>
+                        <li class="mb-2"><a href="pricing.html" class="text-decoration-none text-muted">Pricing</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5 class="fw-bold mb-3">Company</h5>
+                    <ul class="list-unstyled small">
+                        <li class="mb-2"><a href="about.html" class="text-decoration-none text-muted">About Us</a></li>
+                        <li class="mb-2"><a href="careers.html" class="text-decoration-none text-muted">Careers</a></li>
+                        <li class="mb-2"><a href="press.html" class="text-decoration-none text-muted">Press</a></li>
+                        <li class="mb-2"><a href="partners.html" class="text-decoration-none text-muted">Partners</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <h5 class="fw-bold mb-3">Newsletter</h5>
+                    <p class="small text-muted">Subscribe to get tips and updates on job hunting</p>
+                    <form class="mb-3">
+                        <div class="input-group">
+                            <input type="email" class="form-control" placeholder="Your email">
+                            <button class="btn btn-primary" type="button">Subscribe</button>
+                        </div>
+                    </form>
+                    <p class="small text-muted mb-0">We'll never share your email with anyone else.</p>
+                </div>
+            </div>
+            <hr class="my-4 bg-secondary">
+            <div class="row">
+                <div class="col-md-6 small text-muted">
+                    &copy; 2023 AI Resume Pro. All rights reserved.
+                </div>
+                <div class="col-md-6 text-md-end small">
+                    <a href="privacy.html" class="text-decoration-none text-muted me-3">Privacy Policy</a>
+                    <a href="terms.html" class="text-decoration-none text-muted">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="container mt-3">
+          {% for category, message in messages %}
+            <div class="alert alert-{{ category }} alert-dismissible fade show">
+              {{ message }}
+              <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
